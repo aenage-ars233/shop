@@ -6,7 +6,7 @@ export const products = [
     discount: 20,
     category: "Одежда",
     inStock: true,
-    image: "/images/tshirt.jpg",
+    image: "/assets/images/tshirt.jpg",
     description: "Хлопковая футболка с авторским принтом. Размеры S–XL.",
   },
   {
@@ -16,7 +16,7 @@ export const products = [
     discount: 0,
     category: "Обувь",
     inStock: true,
-    image: "/images/sneakers.jpg",
+    image: "/assets/images/sneakers.jpg",
     description: "Лёгкие кроссовки для ежедневных пробежек. Амортизация пятки.",
   },
   {
@@ -26,7 +26,7 @@ export const products = [
     discount: 15,
     category: "Аксессуары",
     inStock: true,
-    image: "/images/backpack.jpg",
+    image: "/assets/images/backpack.png",
     description: 'Рюкзак 20 л с отделением для ноутбука 15". Водоотталкивающая ткань.',
   },
   {
@@ -36,7 +36,7 @@ export const products = [
     discount: 0,
     category: "Аксессуары",
     inStock: false,
-    image: "/images/watch.jpg",
+    image: "/assets/images/watch.png",
     description: "Кварцевые часы с минеральным стеклом. Водозащита 5 ATM.",
   },
   {
@@ -46,7 +46,7 @@ export const products = [
     discount: 30,
     category: "Одежда",
     inStock: true,
-    image: "/images/jacket.jpg",
+    image: "/assets/images/jacket.png",
     description: "Утеплённая куртка для весны и осени. Ветрозащитная мембрана.",
   },
   {
@@ -56,7 +56,7 @@ export const products = [
     discount: 0,
     category: "Аксессуары",
     inStock: true,
-    image: "/images/beanie.jpg",
+    image: "/assets/images/beanie.png",
     description: "Шерстяная шапка с отворотом. Универсальный размер.",
   },
 ];

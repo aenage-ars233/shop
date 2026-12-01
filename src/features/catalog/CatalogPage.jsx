@@ -9,6 +9,19 @@ import CatalogFilters from "./CatalogFilters.jsx";
 import CatalogSkeleton from "../../components/CatalogSkeleton.jsx";
 import styles from "./CatalogPage.module.css";
 
+const PRODUCT_IMAGE_URLS = import.meta.glob("../../assets/images/**/*", {
+  eager: true,
+  import: "default",
+  query: "?url",
+});
+
+function getProductImageUrl(imagePath) {
+  if (typeof imagePath !== "string" || imagePath.length === 0) return null;
+
+  const imageKey = `../../${imagePath.replace(/^\/+/, "")}`;
+  return PRODUCT_IMAGE_URLS[imageKey] ?? null;
+}
+
 function parseFiltersFromParams(params) {
   const filters = {};
   const min = params.get("minPrice");
@@ -33,6 +46,7 @@ function filtersToParams(filters) {
 function CatalogPage() {
   const { addToCart } = useCart();
   const [onlyInStock, setOnlyInStock] = useState(false);
+  const [failedImages, setFailedImages] = useState(() => new Set());
   const [searchParams, setSearchParams] = useSearchParams();
   const { products, status, error, retry } = useProducts();
 
@@ -118,10 +132,24 @@ function CatalogPage() {
                   product.discount > 0
                     ? calcDiscountPrice(product.price, product.discount)
                     : null;
+                const imageUrl = getProductImageUrl(product.image);
 
                 return (
                   <article key={product.id} className={styles.card}>
-                    <div className={styles.imagePlaceholder} />
+                    <div className={styles.imagePlaceholder}>
+                      {imageUrl && !failedImages.has(product.image) && (
+                        <img
+                          className={styles.productImage}
+                          src={imageUrl}
+                          alt={product.name}
+                          onError={() =>
+                            setFailedImages((previous) =>
+                              new Set(previous).add(product.image),
+                            )
+                          }
+                        />
+                      )}
+                    </div>
                     <h2 className={styles.name}>
                       <Link to={`/product/${product.id}`}>{product.name}</Link>
                     </h2>

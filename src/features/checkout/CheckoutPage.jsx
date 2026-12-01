@@ -1,15 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../cart/CartContext.jsx";
-import { submitOrder } from "../../api/checkout.js";
 import { OrderForm } from "./OrderForm.jsx";
 import styles from "./CheckoutPage.module.css";
 
 function CheckoutPage() {
   const { items, promo, getSubtotal, getDelivery, getTotal, clearCart } = useCart();
-  const [status, setStatus] = useState("idle"); // idle | submitting | success | error
-  const [orderId, setOrderId] = useState(null);
-  const [apiError, setApiError] = useState(null);
+  const [status, setStatus] = useState("idle");
 
   if (items.length === 0 && status !== "success") {
     return (
@@ -27,7 +24,7 @@ function CheckoutPage() {
       <section className={styles.page}>
         <h1 className={styles.title}>Заказ оформлен</h1>
         <p className={styles.success}>
-          Ваш заказ <strong>{orderId}</strong> принят. Мы свяжемся с вами для подтверждения.
+          Спасибо! Ваш заказ оформлен.
         </p>
         <Link to="/" className={styles.backLink}>Вернуться в каталог</Link>
       </section>
@@ -39,24 +36,9 @@ function CheckoutPage() {
   const total = getTotal();
   const discountAmount = subtotal + delivery - total;
 
-  async function handleOrderSubmit({ customer, payment }) {
-    setStatus("submitting");
-    setApiError(null);
-
-    try {
-      const result = await submitOrder({
-        customer,
-        payment,
-        items: items.map((item) => ({ id: item.id, quantity: item.quantity })),
-        promo: promo?.code ?? null,
-      });
-      setOrderId(result.orderId);
-      clearCart();
-      setStatus("success");
-    } catch {
-      setApiError("Не удалось оформить заказ. Попробуйте ещё раз.");
-      setStatus("error");
-    }
+  function handleOrderSubmit() {
+    clearCart();
+    setStatus("success");
   }
 
   return (
@@ -64,11 +46,7 @@ function CheckoutPage() {
       <h1 className={styles.title}>Оформление заказа</h1>
 
       <div className={styles.layout}>
-        <OrderForm
-          onSubmit={handleOrderSubmit}
-          isSubmitting={status === "submitting"}
-          apiError={status === "error" ? apiError : null}
-        />
+        <OrderForm onSubmit={handleOrderSubmit} />
 
         <aside className={styles.summary}>
           <h2 className={styles.summaryTitle}>Ваш заказ</h2>

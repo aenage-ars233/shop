@@ -96,12 +96,7 @@ describe("CheckoutPage — with items", () => {
     });
   });
 
-  it("shows success state after successful submission", async () => {
-    fetch.mockResolvedValueOnce({
-      ok: true,
-      json: () => Promise.resolve({ orderId: "ORD-123", status: "confirmed", message: "Заказ оформлен" }),
-    });
-
+  it("shows success state without submitting to the API", async () => {
     setup();
 
     fireEvent.change(screen.getByLabelText(/имя/i), { target: { value: "Иван" } });
@@ -112,51 +107,9 @@ describe("CheckoutPage — with items", () => {
     fireEvent.click(screen.getByRole("button", { name: /оформить заказ/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/заказ оформлен/i)).toBeTruthy();
-      expect(screen.getByText(/ORD-123/)).toBeTruthy();
-    });
-  });
-
-  it("shows error message and allows retry on API failure", async () => {
-    fetch.mockResolvedValueOnce({ ok: false, status: 500 });
-
-    setup();
-
-    fireEvent.change(screen.getByLabelText(/имя/i), { target: { value: "Иван" } });
-    fireEvent.change(screen.getByLabelText(/телефон/i), { target: { value: "+79001234567" } });
-    fireEvent.change(screen.getByLabelText(/город/i), { target: { value: "Москва" } });
-    fireEvent.change(screen.getByLabelText(/адрес/i), { target: { value: "ул. Ленина, 1" } });
-
-    fireEvent.click(screen.getByRole("button", { name: /оформить заказ/i }));
-
-    await waitFor(() => {
-      expect(screen.getByText(/не удалось оформить заказ/i)).toBeTruthy();
+      expect(screen.getByRole("heading", { name: /заказ оформлен/i })).toBeTruthy();
     });
 
-    // Retry button is still present (form stays on screen)
-    expect(screen.getByRole("button", { name: /оформить заказ/i })).toBeTruthy();
-  });
-
-  it("disables submit button while submitting", async () => {
-    let resolveOrder;
-    fetch.mockReturnValueOnce(
-      new Promise((resolve) => { resolveOrder = resolve; }),
-    );
-
-    setup();
-
-    fireEvent.change(screen.getByLabelText(/имя/i), { target: { value: "Иван" } });
-    fireEvent.change(screen.getByLabelText(/телефон/i), { target: { value: "+79001234567" } });
-    fireEvent.change(screen.getByLabelText(/город/i), { target: { value: "Москва" } });
-    fireEvent.change(screen.getByLabelText(/адрес/i), { target: { value: "ул. Ленина, 1" } });
-
-    fireEvent.click(screen.getByRole("button", { name: /оформить заказ/i }));
-
-    await waitFor(() => {
-      expect(screen.getByRole("button", { name: /оформляем/i }).disabled).toBe(true);
-    });
-
-    // Resolve to clean up
-    resolveOrder({ ok: true, json: () => Promise.resolve({ orderId: "X" }) });
+    expect(fetch).not.toHaveBeenCalled();
   });
 });
