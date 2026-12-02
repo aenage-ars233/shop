@@ -46,6 +46,11 @@
   text-decoration: underline;
 }
 
+.highlight {
+  background-color: #ffeb3b;
+  color: inherit;
+}
+
 .filter {
   display: flex;
   align-items: center;

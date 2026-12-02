@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { products as staticProducts } from "../../data/products.js";
 import { useCart } from "../cart/CartContext.jsx";
@@ -43,12 +43,51 @@ function filtersToParams(filters) {
   return params;
 }
 
-function CatalogPage() {
+function highlightMatches(text, query) {
+  const normalizedQuery = query.trim();
+  if (!normalizedQuery) return text;
+
+  const escapedQuery = normalizedQuery.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const expression = new RegExp(escapedQuery, "gi");
+  const parts = [];
+  let lastIndex = 0;
+
+  for (const match of text.matchAll(expression)) {
+    const matchIndex = match.index;
+    if (matchIndex > lastIndex) {
+      parts.push(text.slice(lastIndex, matchIndex));
+    }
+    parts.push(
+      <mark key={matchIndex} className={styles.highlight}>
+        {match[0]}
+      </mark>,
+    );
+    lastIndex = matchIndex + match[0].length;
+  }
+
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+
+  return parts;
+}
+
+function CatalogPage({ searchQuery = "" }) {
   const { addToCart } = useCart();
   const [onlyInStock, setOnlyInStock] = useState(false);
   const [failedImages, setFailedImages] = useState(() => new Set());
+  const [debouncedSearchQuery, setDebouncedSearchQuery] = useState("");
   const [searchParams, setSearchParams] = useSearchParams();
   const { products, status, error, retry } = useProducts();
+
+  useEffect(() => {
+    const timeoutId = setTimeout(
+      () => setDebouncedSearchQuery(searchQuery),
+      500,
+    );
+
+    return () => clearTimeout(timeoutId);
+  }, [searchQuery]);
 
   const filters = parseFiltersFromParams(searchParams);
 
@@ -64,6 +103,12 @@ function CatalogPage() {
   let visibleProducts = filterProducts(products, filters);
   if (onlyInStock) {
     visibleProducts = visibleProducts.filter((p) => p.inStock);
+  }
+  const normalizedSearchQuery = debouncedSearchQuery.trim().toLowerCase();
+  if (normalizedSearchQuery) {
+    visibleProducts = visibleProducts.filter((product) =>
+      product.name.toLowerCase().includes(normalizedSearchQuery),
+    );
   }
 
   return (
@@ -114,16 +159,22 @@ function CatalogPage() {
           </label>
           {visibleProducts.length === 0 ? (
             <div className={styles.empty}>
-              <p>Товары не найдены</p>
-              <button
-                className={styles.resetButton}
-                onClick={() => {
-                  setSearchParams({});
-                  setOnlyInStock(false);
-                }}
-              >
-                Сбросить фильтры
-              </button>
+              <p>
+                {normalizedSearchQuery
+                  ? "По вашему запросу ничего не найдено"
+                  : "Товары не найдены"}
+              </p>
+              {!normalizedSearchQuery && (
+                <button
+                  className={styles.resetButton}
+                  onClick={() => {
+                    setSearchParams({});
+                    setOnlyInStock(false);
+                  }}
+                >
+                  Сбросить фильтры
+                </button>
+              )}
             </div>
           ) : (
             <div className={styles.grid}>
@@ -151,7 +202,9 @@ function CatalogPage() {
                       )}
                     </div>
                     <h2 className={styles.name}>
-                      <Link to={`/product/${product.id}`}>{product.name}</Link>
+                      <Link to={`/product/${product.id}`}>
+                        {highlightMatches(product.name, debouncedSearchQuery)}
+                      </Link>
                     </h2>
                     {discountedPrice !== null ? (
                       <div className={styles.priceRow}>

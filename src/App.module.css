@@ -13,6 +13,54 @@
   text-decoration: none;
 }
 
+.searchContainer {
+  position: relative;
+  width: 280px;
+  margin-left: auto;
+  margin-right: 16px;
+  flex-shrink: 0;
+}
+
+.search {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font: inherit;
+}
+
+.searchHistory {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 4px);
+  right: 0;
+  left: 0;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: 0 4px 8px rgb(0 0 0 / 12%);
+}
+
+.searchHistoryItem {
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: #333;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.searchHistoryItem:hover,
+.searchHistoryItem:focus-visible {
+  background: #f0f0f0;
+}
+
 .nav {
   display: flex;
   gap: 16px;
