@@ -78,3 +78,37 @@ it("fills the search field when a history item is selected", () => {
   expect(searchInput.value).toBe("футболка");
   expect(screen.queryByRole("listbox")).toBeNull();
 });
+
+it.each([
+  ["the cart", () => fireEvent.click(screen.getByRole("link", { name: "Корзина" }))],
+  [
+    "a product page",
+    () =>
+      fireEvent.click(
+        screen.getByRole("link", { name: "Кроссовки беговые" }),
+      ),
+  ],
+])("clears the search field when navigating to %s", (destination, navigate) => {
+  vi.useFakeTimers();
+
+  try {
+    renderApp();
+    const searchInput = screen.getByRole("searchbox", {
+      name: "Поиск по каталогу",
+    });
+
+    fireEvent.change(searchInput, { target: { value: "КРОС" } });
+    act(() => {
+      vi.advanceTimersByTime(500);
+    });
+    expect(searchInput.value).toBe("КРОС");
+
+    navigate();
+
+    expect(
+      screen.getByRole("searchbox", { name: "Поиск по каталогу" }).value,
+    ).toBe("");
+  } finally {
+    vi.useRealTimers();
+  }
+});

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Routes, Route, Link } from "react-router-dom";
+import { Routes, Route, Link, useLocation } from "react-router-dom";
 import CatalogPage from "./features/catalog/CatalogPage.jsx";
 import ProductPage from "./features/catalog/ProductPage.jsx";
 import CartPage from "./features/cart/CartPage.jsx";
@@ -23,6 +23,16 @@ function loadSearchHistory() {
 }
 
 function App() {
+  const { pathname } = useLocation();
+
+  return (
+    <CartProvider>
+      <AppContent key={pathname} />
+    </CartProvider>
+  );
+}
+
+function AppContent() {
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearchQuery, setDebouncedSearchQuery] = useState("");
   const [searchHistory, setSearchHistory] = useState(loadSearchHistory);
@@ -52,7 +62,7 @@ function App() {
   }, [debouncedSearchQuery]);
 
   return (
-    <CartProvider>
+    <>
       <header className={styles.header}>
         <Link to="/" className={styles.logo}>
           HTML Academy Shop
@@ -116,7 +126,7 @@ function App() {
           <Route path="/checkout" element={<CheckoutPage />} />
         </Routes>
       </main>
-    </CartProvider>
+    </>
   );
 }
 
