@@ -1,6 +1,9 @@
 .title {
-  font-size: 24px;
   margin-bottom: 24px;
+  color: var(--color-text);
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 750;
+  letter-spacing: -0.8px;
 }
 
 .list {
@@ -14,91 +17,115 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 16px;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  background: #fff;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 15px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
 .name {
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .quantity {
-  color: #888;
+  color: var(--color-muted);
   margin-left: 8px;
 }
 
 .itemRight {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
+  flex-shrink: 0;
 }
 
 .itemPrice {
+  color: var(--color-text);
   font-weight: 600;
 }
 
 .remove {
-  padding: 4px 12px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+  padding: 7px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
   background: #fff;
-  color: #888;
+  color: var(--color-muted);
   cursor: pointer;
   font-size: 13px;
+  transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
 }
 
 .remove:hover {
-  color: #c00;
-  border-color: #c00;
+  color: var(--color-danger);
+  border-color: #f1b6bc;
+  background: #fff5f6;
 }
 
 .total {
   display: flex;
   justify-content: space-between;
-  margin-top: 24px;
-  padding: 16px;
-  font-size: 18px;
-  border-top: 2px solid #111;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 520px;
+  margin-top: 22px;
+  margin-left: auto;
+  padding: 18px 20px 4px;
+  border-top: 1px solid var(--color-border);
+  color: #52657d;
+  font-size: 15px;
 }
 
 .totalPrice {
+  color: var(--color-text);
+  font-size: 21px;
   font-weight: 700;
 }
 
 .promoSection {
-  margin: 20px 0;
-  padding: 16px;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
+  max-width: 520px;
+  margin: 20px 0 20px auto;
+  padding: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 15px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
 .promoForm {
   display: flex;
-  gap: 8px;
+  gap: 10px;
 }
 
 .promoInput {
   flex: 1;
-  padding: 8px 12px;
-  border: 1px solid #e0e0e0;
-  border-radius: 4px;
+  min-width: 0;
+  padding: 10px 13px;
+  border: 1px solid #d5dfed;
+  border-radius: 10px;
+  color: var(--color-text);
   font-size: 14px;
 }
 
+.promoInput:focus {
+  border-color: var(--color-brand);
+  outline: none;
+}
+
 .promoButton {
-  padding: 8px 16px;
+  padding: 9px 16px;
   border: none;
-  border-radius: 4px;
-  background: #111;
+  border-radius: 10px;
+  background: var(--color-brand);
   color: #fff;
   font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .promoButton:hover {
-  background: #333;
+  background: var(--color-brand-hover);
 }
 
 .promoApplied {
@@ -110,19 +137,19 @@
 .promoRemove {
   border: none;
   background: none;
-  color: #e53935;
+  color: var(--color-danger);
   cursor: pointer;
   font-size: 13px;
 }
 
 .promoSuccess {
-  color: #2e7d32;
+  color: var(--color-success);
   font-size: 13px;
   margin-top: 8px;
 }
 
 .promoError {
-  color: #e53935;
+  color: var(--color-danger);
   font-size: 13px;
   margin-top: 8px;
 }
@@ -138,21 +165,49 @@
 }
 
 .discount {
-  color: #2e7d32;
+  color: var(--color-success);
 }
 
 .checkoutButton {
   display: inline-block;
+  min-height: 48px;
   margin-top: 20px;
-  padding: 14px 28px;
-  background: #111;
+  padding: 12px 24px;
+  border-radius: 12px;
+  background: var(--color-brand);
   color: #fff;
   text-decoration: none;
-  border-radius: 6px;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 650;
+  transition: background 160ms ease, transform 160ms ease;
 }
 
 .checkoutButton:hover {
-  background: #333;
+  background: var(--color-brand-hover);
+}
+
+@media (max-width: 600px) {
+  .item {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .itemRight {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .total,
+  .promoSection {
+    max-width: none;
+  }
+
+  .promoForm {
+    flex-wrap: wrap;
+  }
+
+  .promoInput {
+    flex-basis: 100%;
+  }
 }

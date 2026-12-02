@@ -1,91 +1,118 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 18px;
 }
 
 .fieldset {
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  padding: 16px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 18px 20px 20px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .legend {
-  font-weight: 600;
-  font-size: 15px;
+  color: var(--color-text);
+  font-weight: 700;
+  font-size: 16px;
   padding: 0 4px;
 }
 
 .label {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   font-size: 14px;
-  color: #555;
+  color: #52657d;
 }
 
 .input {
-  padding: 8px 12px;
-  border: 1px solid #e0e0e0;
-  border-radius: 4px;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #d5dfed;
+  border-radius: 10px;
+  background: #fff;
   font-size: 14px;
   font-family: inherit;
-  color: #111;
+  color: var(--color-text);
 }
 
 .input:focus {
+  border-color: var(--color-brand);
   outline: none;
-  border-color: #111;
+  box-shadow: 0 0 0 3px rgb(0 91 255 / 9%);
 }
 
 .input:disabled {
-  background: #f5f5f5;
-  color: #999;
+  background: #f3f6fa;
+  color: #8a9ab0;
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--color-danger);
 }
 
 .fieldError {
-  color: #e53935;
+  color: var(--color-danger);
   font-size: 12px;
 }
 
 .radioLabel {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
+  color: #344b66;
   font-size: 14px;
   cursor: pointer;
 }
 
+.radioLabel input {
+  accent-color: var(--color-brand);
+}
+
 .apiError {
-  color: #e53935;
+  color: #b42332;
   font-size: 14px;
   padding: 12px 16px;
-  background: #fff5f5;
-  border: 1px solid #ffcdd2;
-  border-radius: 6px;
+  background: #fff3f4;
+  border: 1px solid #f3c7cc;
+  border-radius: 11px;
   margin: 0;
 }
 
 .submitButton {
-  padding: 14px 24px;
+  min-height: 48px;
+  padding: 12px 24px;
   border: none;
-  border-radius: 6px;
-  background: #111;
+  border-radius: 12px;
+  background: var(--color-brand);
   color: #fff;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 650;
   cursor: pointer;
   align-self: flex-start;
+  transition: background 160ms ease;
 }
 
 .submitButton:hover:not(:disabled) {
-  background: #333;
+  background: var(--color-brand-hover);
 }
 
 .submitButton:disabled {
-  background: #999;
+  background: #a9bad1;
   cursor: not-allowed;
+}
+
+@media (max-width: 540px) {
+  .fieldset {
+    padding: 16px;
+  }
+
+  .submitButton {
+    width: 100%;
+  }
 }

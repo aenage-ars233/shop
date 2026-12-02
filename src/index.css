@@ -1,3 +1,26 @@
+:root {
+  font-family:
+    Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #001a34;
+  background: #f4f6fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --color-brand: #005bff;
+  --color-brand-hover: #0047d9;
+  --color-brand-soft: #eaf2ff;
+  --color-text: #001a34;
+  --color-muted: #65758b;
+  --color-border: #e3e9f2;
+  --color-surface: #fff;
+  --color-page: #f4f6fb;
+  --color-success: #16834a;
+  --color-danger: #e53946;
+  --shadow-card: 0 4px 18px rgb(0 26 52 / 5%);
+}
+
 *,
 *::before,
 *::after {
@@ -7,13 +30,36 @@
 }
 
 body {
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: #111;
-  background: #fafafa;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--color-text);
+  background: var(--color-page);
   line-height: 1.5;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
 }
 
 a {
   color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgb(0 91 255 / 35%);
+  outline-offset: 2px;
+}
+
+::selection {
+  color: var(--color-text);
+  background: #cfe0ff;
 }

@@ -4,7 +4,7 @@ import CatalogPage from "./features/catalog/CatalogPage.jsx";
 import ProductPage from "./features/catalog/ProductPage.jsx";
 import CartPage from "./features/cart/CartPage.jsx";
 import CheckoutPage from "./features/checkout/CheckoutPage.jsx";
-import { CartProvider } from "./features/cart/CartContext.jsx";
+import { CartProvider, useCart } from "./features/cart/CartContext.jsx";
 import styles from "./App.module.css";
 
 const SEARCH_HISTORY_KEY = "searchHistory";
@@ -33,11 +33,13 @@ function App() {
 }
 
 function AppContent() {
+  const { items } = useCart();
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearchQuery, setDebouncedSearchQuery] = useState("");
   const [searchHistory, setSearchHistory] = useState(loadSearchHistory);
   const searchHistoryRef = useRef(searchHistory);
   const [showSearchHistory, setShowSearchHistory] = useState(false);
+  const cartCount = items.reduce((total, item) => total + item.quantity, 0);
 
   useEffect(() => {
     const timeoutId = setTimeout(
@@ -112,7 +114,18 @@ function AppContent() {
         </div>
         <nav className={styles.nav}>
           <Link to="/">Каталог</Link>
-          <Link to="/cart">Корзина</Link>
+          <Link to="/cart">
+            Корзина
+            {cartCount > 0 && (
+              <span
+                className={styles.cartCount}
+                aria-label={`Товаров в корзине: ${cartCount}`}
+                aria-live="polite"
+              >
+                {cartCount}
+              </span>
+            )}
+          </Link>
         </nav>
       </header>
       <main className={styles.main}>

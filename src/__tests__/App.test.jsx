@@ -79,6 +79,24 @@ it("fills the search field when a history item is selected", () => {
   expect(screen.queryByRole("listbox")).toBeNull();
 });
 
+it("shows the cart item count and hides it when the cart becomes empty", () => {
+  renderApp();
+
+  expect(screen.queryByLabelText(/товаров в корзине/i)).toBeNull();
+
+  const addToCartButtons = screen.getAllByRole("button", { name: "В корзину" });
+  fireEvent.click(addToCartButtons[0]);
+  expect(screen.getByLabelText("Товаров в корзине: 1").textContent).toBe("1");
+
+  fireEvent.click(addToCartButtons[0]);
+  expect(screen.getByLabelText("Товаров в корзине: 2").textContent).toBe("2");
+
+  fireEvent.click(screen.getByRole("link", { name: /корзина/i }));
+  fireEvent.click(screen.getByRole("button", { name: "Удалить" }));
+
+  expect(screen.queryByLabelText(/товаров в корзине/i)).toBeNull();
+});
+
 it.each([
   ["the cart", () => fireEvent.click(screen.getByRole("link", { name: "Корзина" }))],
   [
